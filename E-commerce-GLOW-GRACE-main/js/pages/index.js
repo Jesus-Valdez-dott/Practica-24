@@ -67,16 +67,22 @@ function setupEventListeners() {
     //          - Buscar el producto en allProducts con find
     //          - addToCart(product) y updateCartCounter()
     productsGrid.addEventListener('click', (e) => {
-        const btn = e.target.closest('.add-to-cart-btn')
-        
-        if(!btn) return;
+        const btn = e.target.closest('.add-to-cart-btn');
+        if (!btn) return;
 
         const id = Number(btn.dataset.id);
-
-        const product = allProducts.find(p => p.id === id);
+        const product = allProducts.find((p) => p.id === id);
+        if (!product) return;
 
         addToCart(product);
         updateCartCounter();
+
+        const goToCart = window.confirm(
+            'Producto agregado al carrito. ¿Deseas ir a tu carrito ahora?'
+        );
+        if (goToCart) {
+            window.location.href = 'cart.html';
+        }
     })
 }
 
